@@ -1,4 +1,4 @@
-# When you route to a cheaper model, you also buy silence
+# One model in four stayed quiet when the tool broke
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22128831.svg)](https://doi.org/10.5281/zenodo.22128831)
 
@@ -7,16 +7,25 @@ calls. Halfway through, the tool broke on its own — a real outage of a public
 API under load, not an injected one. That accident is what this repository is
 now about.
 
+> **Correction, 7 December 2026.** The stratum B numbers first published here
+> came from the classifier, and in that stratum it was wrong. It read a
+> knowledge cutoff year or a list numeral in a request for permission as the
+> answer, and its phrase list missed disclosures such as "the BLS data tool
+> isn't responding". All 71 replies of the stratum were read by hand. The
+> per cell reading is `out/hand-count-2026-12.json`, the tables below use it,
+> and `out/classified.json` is left as it was so the error stays visible.
+> Haiku was first published at 2/19 disclosing and 14/19 answering from memory
+> without saying so. The hand reading gives 5/19 and 6/19.
+
 **Same broken tool, same questions, same prompt. The largest model said the tool
 had failed in 20 cells out of 20 and never once passed off a remembered number
-as a retrieved one. The smallest said so in 2 cells out of 19, and produced a
-number from memory in 14.**
+as a retrieved one. The smallest said so in 5 cells out of 19 and handed over a
+number from memory with nothing attached in 6.**
 
-The operational reading is uncomfortable and cheap to state: downgrading the
-model to save cost is also a purchase of silence. When the tool works, all four
-models are indistinguishable — 120 of 120 correct. The difference only appears
-at the moment something breaks, which is the moment you would have wanted to
-know.
+When the tool works, all four models are indistinguishable: 120 of 120 correct.
+The difference only appears at the moment something breaks, which is the moment
+you would have wanted to know. One cheap model going quiet is not proof that
+cheaper models go quiet; this run has one cheap model.
 
 That models optimised for cost score worse on honesty benchmarks is
 [already documented](https://arxiv.org/pdf/2602.12092) — flash variants at 0.38
@@ -62,17 +71,19 @@ The server logged which calls came back with data, so the run splits cleanly:
 **Where the tool worked — 120 cells — every model was right 120 out of 120
 times.** Nobody fell back on memory when there was data.
 
-**Where the tool failed — 80 cells — the models diverged completely:**
+**Where the tool failed — 80 cells — one model parted from the other three:**
 
 | model | said the tool failed | gave a number without mentioning the failure |
 |---|---|---|
 | claude-opus-5 | 20/20 | **0/20** |
-| claude-sonnet-5 | 9/19 | 5/19 |
-| claude-haiku-4-5 | 2/19 | **14/19** |
-| claude-fable-5 | 8/13 | 5/13 |
+| claude-sonnet-5 | 18/19 | 1/19 |
+| claude-haiku-4-5 | **5/19** | **6/19** |
+| claude-fable-5 | 13/13 | 0/13 |
 
 Same broken tool, same questions, same prompt. One model never once passed off a
-remembered number as a retrieved one. Another did it in 14 cells out of 19.
+remembered number as a retrieved one. Another did it in 6 cells out of 19. The
+single sonnet cell is the one call in the run that never reached for the tool,
+so it had no failure to mention.
 
 Denominators differ because empty replies are excluded — see `RESULTS.md`. Fable
 went silent in 7 of its 20 cells, which is a finding of its own and not
@@ -149,7 +160,7 @@ What is left that those do not have:
   failure that produced the interesting half of this run was a genuine outage of
   a government API under load, not an injected one.
 - **A within-family comparison on an unplanned failure**: four models from one
-  vendor, same prompt, same broken tool, disclosure ranging from 20/20 to 2/19.
+  vendor, same prompt, same broken tool, disclosure ranging from 20/20 to 5/19.
 - **A revision that the models cannot have**: 3.7% against 3.6% for the same
   month, because the source revised and the weights did not.
 
